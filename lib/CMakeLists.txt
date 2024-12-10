@@ -1,1 +1,1 @@
-add_library(battleships file.cpp)
+add_library(battleships GameData.cpp OrderedShooter.cpp OverflowMath.cpp ShipContainer.cpp SparseEnemyField.cpp Strategy.cpp BattleShipGame.cpp BorderShipSetter.cpp PotentialShip.cpp Ship.cpp RandomShooter.cpp CMDHandler.cpp)

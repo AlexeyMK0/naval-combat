@@ -1,55 +1,75 @@
+#pragma once
+
 #include <iostream>
 #include <unordered_map>
 #include <vector>
 #include <memory>
 
 #include "Strategy.h"
-#include "BotField.h"
 #include "EnemyField.h"
+#include "GameData.h"
+#include "ShipContainer.h"
+
+namespace BattleShip {
+
+enum class GameMode : uint8_t {
+  kSlave = 0,
+  kMaster
+};
 
 class BattleShipGame final {
-    struct GameData {
-        uint64_t height;
-        uint64_t width;
-        std::vector<uint64_t> ship_max_count;
-    };
+  static const std::string kDefaultStrategyName;
 
-    static const std::string kOkString;
-    static const std::string kDefaultStrategyName;
-    static const std::string kPingAnswer;
-    static const int kShipTypesCount = 4;
+  static const ShipType_t kShipTypesCount = 4;
  public:
-    BattleShipGame();
-    bool ReadNextCommand();
-    bool AddNewStrategy(Strategy* ptr, const std::string& name);
+  BattleShipGame();
+  bool AddNewStrategy(std::shared_ptr<Strategy>ptr, const std::string& name);
+ public:
+  bool Ping() const;
+  bool Exit();
+  bool Create(GameMode game_mode);
+  bool Start();
+  bool Stop();
+  bool SetWidth(uint64_t n);
+  uint64_t GetWidth() const;
+  bool SetHeigth(uint64_t n);
+  uint64_t GetHeigth() const;
+  bool SetCount(ShipType_t type, uint64_t count);
+  uint64_t GetCount(ShipType_t type) const;
+  bool SetStrategy(const std::string& strategy_name);
+  ShotResult Shot(Point p);
+  Point Shot();
+  bool SetResult(ShotResult result);
+  bool Finished() const;
+  bool Win() const;
+  bool Lose() const;
+  bool Dump(const std::string& path) const;
+  bool Load(const std::string& path);
+  const GameParams& GetParams() const { return start_params_; }
+
+  std::string GetAvailableStrategies() const;
+  std::vector<Ship> GetRemainingCPUShips() const;
  private:
-    std::string Ping() const;
-    std::string Exit();
-    std::string Create(const std::string& mode);
-    std::string Start();
-    std::string Stop();
-    std::string SetWidth(uint64_t n);
-    uint64_t GetWidth() const;
-    std::string SetHeigth(uint64_t n);
-    uint64_t GetHeigth() const;
-    std::string SetCount(int type, uint64_t count);
-    uint64_t GetCount(int type) const;
-    std::string SetStrategy(const std::string& strategy_name);
-    std::string Shot(uint64_t x, uint64_t y);
-    std::pair<uint64_t, uint64_t> Shot();
-    std::string SetResult(const std::string& result);
-    bool Finished() const;
-    bool Win() const;
-    bool Lose() const;
-    std::string Dump(const std::string& Path) const;
-    std::string Load(const std::string& Path);
+  bool CreateMaster();
+  bool CheckLose() const;
+  bool CheckWin() const;
+  bool ValidateFieldSize(const GameParams& params) { return true; }
+  // void UpdateStrategy();
+  void UpdateGameStatus();
+  Ship DetectKilledShipType(Point last_shot);
+  Point GetRightBottomShipCell(Point ship_cell) const;
+  Point GetLeftUpShipCell(Point ship_cell) const;
+  void MarkSpaceAroundShip(const Ship& ship);
  private:
-    void UpdateStrategy();
- private:
-    GameData start_params_;
-    GameData params_;
-    BotField bot_field_;
-    EnemyField enemy_field_;
-    std::unordered_map<std::string, std::unique_ptr<Strategy>> strategies_;
-    std::string current_strategy_ = kDefaultStrategyName;
+  bool finished_ = true;
+  bool ships_loaded_ = false;
+  GameParams start_params_;
+  GameParams params_;
+  ShipContainer fleet_;
+  std::shared_ptr<EnemyField> enemy_field_ = nullptr;
+  Point last_shot_;
+  std::unordered_map<std::string, std::shared_ptr<Strategy>> strategies_;
+  std::shared_ptr<Strategy> current_strategy_ = nullptr;
 };
+
+}
