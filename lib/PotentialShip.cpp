@@ -52,7 +52,7 @@ Point PotentialShip::PopPotentialCell() {
     }
     // Print();
     Point p = *potential_cells_.begin();
-    *potential_cells_.erase(potential_cells_.begin());
+    potential_cells_.erase(potential_cells_.begin());
     return p;
 }
 
