@@ -30,3 +30,9 @@
 *.exe
 *.out
 *.app
+
+# Dev files
+notes.txt
+
+# Dev folders
+build
