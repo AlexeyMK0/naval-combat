@@ -100,7 +100,6 @@ bool PotentialShip::PointCanBeInShip(Point p) const {
         return true;
     }
     Point min_cell = GetMinCell();
-    std::cout << "Min cell: x: " << min_cell.x << " y: " << min_cell.y << "\n";
     if (!KnowOrientation()) {
         return (p.x == min_cell.x) || (p.y == min_cell.y);
     } else {

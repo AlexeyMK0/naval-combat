@@ -12,14 +12,16 @@ void BorderShipSetter::Clear() {
 bool BorderShipSetter::SetShips(const GameParams& game_params, ShipContainer& container) const { 
     bool big_ships_are_vertical = (game_params.width == game_params.height ? 
         rnd() & 1 : game_params.width < game_params.height);
-    bool start_at_max = rnd() & 1;
+    bool start_at_max = /* rnd() &  */1;
     int64_t min_ship_type = FindMinimumShip(game_params);
     Point cur_point;
     Point line_dif;
     if (!big_ships_are_vertical) {
         line_dif = Point(0, 2);
+        // if start at max then start setting from bottom
         cur_point = (start_at_max ? Point(0, game_params.height - 1) : Point(0, 0));
     } else {
+        // if start at max then start setting from right
         line_dif = Point(2, 0);
         cur_point = (start_at_max ? Point(game_params.width - 1, 0) : Point(0, 0));
     }

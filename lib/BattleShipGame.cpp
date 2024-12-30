@@ -85,7 +85,6 @@ uint64_t BattleShipGame::GetWidth() const {
 
 bool BattleShipGame::SetHeigth(uint64_t heigth) {
     if (!finished_) {
-        // std::cout << "Error: Cannot set heigth until game is finished\n";
         return false;
     }
     std::swap(params_.height, heigth);
@@ -104,20 +103,14 @@ uint64_t BattleShipGame::GetHeigth() const {
 
 bool BattleShipGame::SetCount(ShipType_t type, uint64_t count) {
     if (!finished_) {
-        // std::cout << "Error: Cannot set count until game is finished\n";
         return false;
     }
-    std::cout << "Start set count\n";
-    std::cout << "Type: " << type << "\n"; 
     std::swap(start_params_.enemy_ships_remains[type], count);
-    std::cout << "Made first swap\n";
     if (!ValidateFieldSize(params_)) {
         std::swap(start_params_.enemy_ships_remains[type], count);
         return false;
     }
-    std::cout << "Field size is ok\n";
     params_ = start_params_;
-    std::cout << "end of set count\n";
     return true;
 }
 
