@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <cstdint>
 
 namespace BattleShip {
 
@@ -30,13 +31,6 @@ struct GameParams {
     uint64_t height;
     uint64_t width;
     std::vector<uint64_t> enemy_ships_remains;
-    // std::vector<uint64_t> killed_alied_ships;
-    // const GameParams& operator=(const GameParams& params) {
-    //     height = params.height;
-    //     width = params.width;
-    //     enemy_ships_remains = std::vector<uint64_t>(params.enemy_ships_remains);
-    //     return *this;
-    // }
 };
 
 extern const Point kStartPos/*  {0, 0} */;

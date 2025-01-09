@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstdint>
+
 #include "ShipSetter.h"
 
 namespace BattleShip {

@@ -4,6 +4,7 @@
 #include <unordered_map>
 #include <vector>
 #include <memory>
+#include <cstdint>
 
 #include "Strategy.h"
 #include "EnemyField.h"
@@ -54,7 +55,6 @@ class BattleShipGame final {
   bool CheckLose() const;
   bool CheckWin() const;
   bool ValidateFieldSize(const GameParams& params) { return true; }
-  // void UpdateStrategy();
   void UpdateGameStatus();
   Ship DetectKilledShipType(Point last_shot);
   Point GetRightBottomShipCell(Point ship_cell) const;

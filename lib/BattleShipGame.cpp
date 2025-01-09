@@ -1,7 +1,7 @@
 #include "BattleShipGame.h"
 
 #include <fstream>
-#include <iostream>
+// #include <iostream>
 #include <sstream>
 
 namespace BattleShip {
@@ -66,7 +66,6 @@ bool BattleShipGame::Stop() {
 
 bool BattleShipGame::SetWidth(uint64_t width) {
     if (!finished_) {
-        // std::cout << "Error: Cannot set width until game is finished\n";
         return false;
     }
     std::swap(params_.width, width);
@@ -252,14 +251,8 @@ bool BattleShipGame::CreateMaster() {
         return false;
     }
     start_params_ = current_strategy_->GetPreferedParams();
-    // std::cout << "set width " << start_params_.width << std::endl;
-    // std::cout << "set heigth " << start_params_.width << std::endl;
-    // for (ShipType_t i = 0; i < kShipTypesCount; ++i) {
-    //     std::cout << "set count " << i + 1 << " " << start_params_.enemy_ships_remains[i] << std::endl;
-    // }
     ships_loaded_ = false;
     return true;
-    // return start_params_;
 }
 
 bool BattleShipGame::CheckLose() const {
@@ -268,7 +261,6 @@ bool BattleShipGame::CheckLose() const {
             return false;
         }
     }
-    // std::cout << "lose\n";
     return true;
 }
 

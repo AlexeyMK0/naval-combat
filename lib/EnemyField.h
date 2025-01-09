@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstdint>
+
 #include "GameData.h"
 
 namespace BattleShip {

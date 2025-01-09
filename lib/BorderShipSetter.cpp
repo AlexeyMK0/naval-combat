@@ -1,8 +1,9 @@
 #include "BorderShipSetter.h"
 
 #include <random>
+#include <chrono>
 
-static std::mt19937_64 rnd(std::time(0));
+static std::mt19937_64 rnd(std::chrono::steady_clock::now().time_since_epoch().count());
 
 namespace BattleShip {
 
@@ -12,7 +13,7 @@ void BorderShipSetter::Clear() {
 bool BorderShipSetter::SetShips(const GameParams& game_params, ShipContainer& container) const { 
     bool big_ships_are_vertical = (game_params.width == game_params.height ? 
         rnd() & 1 : game_params.width < game_params.height);
-    bool start_at_max = /* rnd() &  */1;
+    bool start_at_max = /* rnd() &  */ 1;
     int64_t min_ship_type = FindMinimumShip(game_params);
     Point cur_point;
     Point line_dif;

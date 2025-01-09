@@ -3,6 +3,7 @@
 #include <iostream>
 #include <map>
 #include <string>
+#include <cstdint>
 
 #include "GameData.h"
 #include "Ship.h"
