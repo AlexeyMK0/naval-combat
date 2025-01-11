@@ -1,3 +1,5 @@
+#pragma once
+
 #include "GameData.h"
 #include "Ship.h"
 

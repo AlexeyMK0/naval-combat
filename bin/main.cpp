@@ -3,6 +3,7 @@
 #include "lib/BattleShipGame.h"
 #include "lib/OrderedShooter.h"
 #include "lib/RandomShooter.h"
+#include "lib/DiagonalShooter.h"
 #include "lib/BorderShipSetter.h"
 #include "lib/CMDHandler.h"
 
@@ -42,12 +43,12 @@ int main() {
     std::shared_ptr<BattleShip::ShipSetter> setter_ptr1(new BattleShip::BorderShipSetter());
     std::shared_ptr<BattleShip::Strategy> strategy_ptr1(new BattleShip::Strategy(shooter_ptr1, setter_ptr1));
 
-    std::shared_ptr<BattleShip::Shooter> shooter_ptr2(new BattleShip::RandomShooter());
+    std::shared_ptr<BattleShip::Shooter> shooter_ptr2(new BattleShip::DiagonalShooter());
     std::shared_ptr<BattleShip::ShipSetter> setter_ptr2(new BattleShip::BorderShipSetter());
     std::shared_ptr<BattleShip::Strategy> strategy_ptr2(new BattleShip::Strategy(shooter_ptr2, setter_ptr2));
 
-    game.AddNewStrategy(strategy_ptr1, "ordered");
     game.AddNewStrategy(strategy_ptr2, "custom");
+    game.AddNewStrategy(strategy_ptr1, "ordered");
     CMDHandler cmd_handler;
     while (cmd_handler.ReadNextCommand(game));
 }
