@@ -1,7 +1,7 @@
 #include "BattleShipGame.h"
 
 namespace Commands {
-  extern const std::string kHeigth;
+  extern const std::string kHeight;
   extern const std::string kWidth;
   extern const std::string kStrategy;
   extern const std::string kCount;
@@ -19,9 +19,10 @@ namespace Commands {
   extern const std::string kCreate;
   extern const std::string kDump;
   extern const std::string kLoad;
-
+  
   extern const std::string kStrategies;
   extern const std::string kRemains;
+  extern const std::string kAmogus;
 
 }
 
@@ -51,4 +52,5 @@ class CMDHandler {
   std::string ProcessOneWordCommand(const std::vector<std::string>& command, Game& game);
   std::string ProcessComplexCommand(const std::vector<std::string>& command, Game& game);
   void PrintSetParamsCommands(const BattleShip::GameParams& params);
+  void PrintAmogus();
 };

@@ -6,6 +6,7 @@ extern const Point kStartPos = Point(0, 0);
 extern const GameParams kDefaultGameParams {10, 10, {4, 3, 2, 1}};
 
 
+
 Point::Point(uint64_t x, uint64_t y) : 
         x(x), y(y) {}
 

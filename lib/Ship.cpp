@@ -9,8 +9,6 @@ std::string ToString(const Ship& ship) {
     ans += std::to_string(ship.pos.x);
     ans.push_back(' ');
     ans += std::to_string(ship.pos.y);
-    ans.push_back(' ');
-    ans += std::to_string(ship.hp);
     return ans;
 }
 

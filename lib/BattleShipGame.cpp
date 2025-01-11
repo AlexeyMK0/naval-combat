@@ -82,7 +82,7 @@ uint64_t BattleShipGame::GetWidth() const {
     return params_.width;
 }
 
-bool BattleShipGame::SetHeigth(uint64_t heigth) {
+bool BattleShipGame::SetHeight(uint64_t heigth) {
     if (!finished_) {
         return false;
     }
@@ -96,7 +96,7 @@ bool BattleShipGame::SetHeigth(uint64_t heigth) {
     return true;
 } 
 
-uint64_t BattleShipGame::GetHeigth() const {
+uint64_t BattleShipGame::GetHeight() const {
     return params_.height;
 }
 
@@ -211,13 +211,13 @@ bool BattleShipGame::Dump(const std::string& path) const {
 
 bool BattleShipGame::Load(const std::string& path) {
     if (!finished_) {
-        std::cout << "Error: Cannot load until game is finished!\n";
+        // std::cout << "Error: Cannot load until game is finished!\n";
         return false;
     }
     std::ifstream fin;
     fin.open(path);
     if (!fin.is_open()) {
-        std::cout << "Error: File not found! " << path << "\n";
+        // std::cout << "Error: File not found! " << path << "\n";
         return false;
     }
 
@@ -251,6 +251,7 @@ bool BattleShipGame::CreateMaster() {
         return false;
     }
     start_params_ = current_strategy_->GetPreferedParams();
+    params_ = start_params_;
     ships_loaded_ = false;
     return true;
 }

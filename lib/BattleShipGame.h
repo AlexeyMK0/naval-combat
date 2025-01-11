@@ -33,8 +33,8 @@ class BattleShipGame final {
   bool Stop();
   bool SetWidth(uint64_t n);
   uint64_t GetWidth() const;
-  bool SetHeigth(uint64_t n);
-  uint64_t GetHeigth() const;
+  bool SetHeight(uint64_t n);
+  uint64_t GetHeight() const;
   bool SetCount(ShipType_t type, uint64_t count);
   uint64_t GetCount(ShipType_t type) const;
   bool SetStrategy(const std::string& strategy_name);

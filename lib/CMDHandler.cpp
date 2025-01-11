@@ -3,7 +3,7 @@
 #include <sstream>
 
 
-const std::string Commands::kHeigth = "heigth";
+const std::string Commands::kHeight = "height";
 const std::string Commands::kWidth = "width";
 const std::string Commands::kStrategy = "strategy";
 const std::string Commands::kExit = "exit";
@@ -24,7 +24,7 @@ const std::string Commands::kLoad = "load";
 
 const std::string Commands::kStrategies = "strategies";
 const std::string Commands::kRemains = "remains";
-
+const std::string Commands::kAmogus = "amogus";
 
 const std::string Answers::kOkString = "ok";
 const std::string Answers::kYesString = "yes";
@@ -37,6 +37,18 @@ const std::string Answers::kShotKilledAnswer = "kill";
 const std::string Answers::kModeMaster = "master";
 const std::string Answers::kModeSlave = "slave";
 
+std::string JoinShips(const std::vector<BattleShip::Ship>& vec, const std::string& sep = "\n") {
+    std::string s = "";
+    bool is_first = true;    
+    for (const BattleShip::Ship& ship : vec) {
+        if (!is_first) {
+            s += sep;
+        }
+        s += BattleShip::ToString(ship);
+        is_first = false;
+    }
+    return s;
+}
 
 // returns false if need to exit
 bool CMDHandler::ReadNextCommand(Game& game) {
@@ -106,7 +118,7 @@ std::pair<bool, BattleShip::GameMode> CMDHandler::StringToGameMode(const std::st
     ans.first = true;
     if (str == Answers::kModeMaster) {
         ans.second = BattleShip::GameMode::kMaster;
-    } else if (str == Answers::kModeMaster) {
+    } else if (str == Answers::kModeSlave) {
         ans.second = BattleShip::GameMode::kSlave;
     } else {
         ans.first = false;
@@ -123,8 +135,8 @@ std::string CMDHandler::ProcessSetCommand(const std::vector<std::string>& comman
     }
     const std::string& param = command[1];
     const std::string& arg = command[2];
-    if (param == Commands::kHeigth) {
-        is_ok &= game.SetHeigth(std::stoull(arg));
+    if (param == Commands::kHeight) {
+        is_ok &= game.SetHeight(std::stoull(arg));
     } else if (param == Commands::kWidth) {
         is_ok &= game.SetWidth(std::stoull(arg));
     } else if (param == Commands::kStrategy) {
@@ -152,8 +164,8 @@ std::string CMDHandler::ProcessGetCommand(const std::vector<std::string>& comman
     }
     const std::string& param = command[1];
     std::string ans;
-    if (param == Commands::kHeigth) {
-        ans = std::to_string(game.GetHeigth());
+    if (param == Commands::kHeight) {
+        ans = std::to_string(game.GetHeight());
     } else if (param == Commands::kWidth) {
         ans = std::to_string(game.GetWidth());
     } else if (param == Commands::kCount) {
@@ -165,18 +177,9 @@ std::string CMDHandler::ProcessGetCommand(const std::vector<std::string>& comman
     } else if (param == Commands::kStrategies) {
         ans = game.GetAvailableStrategies();
     } else if (param == Commands::kRemains) {
-        ans.clear();
-        std::vector<BattleShip::Ship> remaining_ships = game.GetRemainingCPUShips();
-        bool is_first = true;
-        for (const auto& ship : remaining_ships) {
-            if (!is_first) {
-                ans.push_back('\n');
-            }
-            ans += BattleShip::ToString(ship);
-            is_first = false;
-        }
+        ans = JoinShips(game.GetRemainingCPUShips());
     } else {
-        std::cout << "Wrong command\n";
+        // std::cout << "Wrong command\n";
         return Answers::kFailedString;
     }
     return ans;
@@ -202,6 +205,8 @@ std::string CMDHandler::ProcessOneWordCommand(const std::vector<std::string>& co
         ans = (game.Win() ? Answers::kYesString : Answers::kNoString);
     } else if (param == Commands::kLose) {
         ans = (game.Lose() ? Answers::kYesString : Answers::kNoString);
+    } else if (param == Commands::kAmogus) {
+        PrintAmogus();
     } else {
         return Answers::kFailedString;
     }
@@ -217,7 +222,7 @@ std::string CMDHandler::ProcessComplexCommand(const std::vector<std::string>& co
         auto [validate, game_mode] = StringToGameMode(arg);
         is_ok &= validate && game.Create(game_mode);
         if (game_mode == BattleShip::GameMode::kMaster) {
-            PrintSetParamsCommands(game.GetParams());
+            // PrintSetParamsCommands(game.GetParams());
         }
     } else if (param == Commands::kShot) {
         BattleShip::Point p;
@@ -236,9 +241,70 @@ std::string CMDHandler::ProcessComplexCommand(const std::vector<std::string>& co
 
 void CMDHandler::PrintSetParamsCommands(const BattleShip::GameParams& params) {
     std::cout << Commands::kSet << " " << Commands::kWidth << " " << params.width << "\n";
-    std::cout << Commands::kSet << " " << Commands::kHeigth << " " << params.height << "\n";
+    std::cout << Commands::kSet << " " << Commands::kHeight << " " << params.height << "\n";
     for (size_t i = 0; i < params.enemy_ships_remains.size(); ++i) {
         std::cout << Commands::kSet << " " << Commands::kCount << " " 
             << i + 1 << " " << params.enemy_ships_remains[i] << "\n";
     }
+}
+
+void CMDHandler::PrintAmogus() {
+    std::cout << "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMXOdolllodkOKNMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMNx.              cxXMMMMMMMMMMMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMWo     ........       .xNMMMMMMMMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMO.   ................     oNMMMMMMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMx   .....................    dMMMMMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMMMMMMd   ........................   ;WMMMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMMMMMk   ..........................   .NMMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMMMMO   .............................  ;WMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMMMW.  ..............................   :MMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMMM:   ............                      OMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMM0   .........       .,:clloooooool:,    .xMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMM;   ........    :dkO0000000KXXXXKK00Oxc   ,NMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMO   ........   .;c00000000WMMMMMMMMMWNK0O:   NMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMM,   ........   ;;;k0000000WMMMMMMMMMMMMN00o  lMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMW   .........  ';;;l00000000XWMMMMMMMMMMWO0O.  0MMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMNX0l   .........  ';;;;k0000000000KXNWWWWNX0000o  cMMMMMMMMMMM\n\
+MMMMMMMMMMMMWKkl'       ..........  ';;;;;k0000000000000000000000d  .MMMMMMMMMMM\n\
+MMMMMMMMMMN'            ..........  .;;;;;:x000000000000000000Oxo,  .MMMMMMMMMMM\n\
+MMMMMMMMMM'   .......   ..........   ;;;;;;;cdkkOOO0000OOkkdoc;;;,  .MMMMMMMMMMM\n\
+MMMMMMMMMO   ........   ..........   .;;;;;;;;;;;;;;;;;;;;;;;;;;;'  ,MMMMMMMMMMM\n\
+MMMMMMMMW.  ........    ...........   ';;;;;;;;;;;;;;;;;;;;;;;;;;.  kMMMMMMMMMMM\n\
+MMMMMMMMk   ........   .............   .';;;;;;;;;;;;;;;;;;;;;;;.  lMMMMMMMMMMMM\n\
+MMMMMMMM;  .........   ..............     ..',,,;;;;;;;;;;;;,'.   cWMMMMMMMMMMMM\n\
+MMMMMMMM   .........   .................            ....         ,MMMMMMMMMMMMMM\n\
+MMMMMMMN   .........   .....................                     :MMMMMMMMMMMMMM\n\
+MMMMMMMO   .........   ........................................  lMMMMMMMMMMMMMM\n\
+MMMMMMMk   .........   ........................................  oMMMMMMMMMMMMMM\n\
+MMMMMMMd  ..........   ........................................  xMMMMMMMMMMMMMM\n\
+MMMMMMMo  ..........   ........................................  kMMMMMMMMMMMMMM\n\
+MMMMMMMl  ..........   .......................................   OMMMMMMMMMMMMMM\n\
+MMMMMMMl  ..........   .......................................   XMMMMMMMMMMMMMM\n\
+MMMMMMMo  .........    .......................................   WMMMMMMMMMMMMMM\n\
+MMMMMMMx   .........   .......................................   MMMMMMMMMMMMMMM\n\
+MMMMMMMk   .........   .......................................  .MMMMMMMMMMMMMMM\n\
+MMMMMMMO   .........   .......................................  ,MMMMMMMMMMMMMMM\n\
+MMMMMMMX   .........   ......................................   lMMMMMMMMMMMMMMM\n\
+MMMMMMMM   .........   ......................................   xMMMMMMMMMMMMMMM\n\
+MMMMMMMM.  .........   ......................................   OMMMMMMMMMMMMMMM\n\
+MMMMMMMM:   ........   ......................................   NMMMMMMMMMMMMMMM\n\
+MMMMMMMMx   ........   ......................................  .MMMMMMMMMMMMMMMM\n\
+MMMMMMMMX   ........    ....................................   oMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMc   .......    ....................................   OMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMW;             ...............               ......   0MMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMM0o.      .   ..............              ........   XMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMNNNWMM.  ..............   dkkOc   ...........   MMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMM,  ..............   WMMMO   ..........   cMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMo  ..............   MMMMN   ..........   OMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMO   .............  .MMMMM   ..........   WMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMN   .............  .MMMMM.  ..........  .MMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMM.  .............  ,MMMMM;  .........   cMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMM;   ...........   ,MMMMMo   ........   kMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMx                 ;MMMMMk             .WMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMW0xc.          ,oOXMMMMMXolllc:::clldOWMMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMNXXXXXNWMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM\n\
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM\n";
 }
